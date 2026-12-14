@@ -5,12 +5,14 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import id.chosschess.backend.model.ChessGame;
+import id.chosschess.backend.model.PieceColor;
 import id.chosschess.backend.service.GameService;
 
 @RestController
 @RequestMapping("/api/games")
 public class GameController {
   private final GameService gameService;
+  private PieceColor currentTurn = PieceColor.WHITE;
 
   public GameController(GameService gameService) {
     this.gameService = gameService;
@@ -37,4 +39,14 @@ public class GameController {
 
     return game;
   }
+
+  public PieceColor getCurrentTurn() {
+    return currentTurn;
+  }
+
+  public void setCurrentTurn(PieceColor currentTurn) {
+    this.currentTurn = currentTurn;
+  }
+
+
 }
